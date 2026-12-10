@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAB Consultant Konstruksi | Jasa Perhitungan RAB & Estimasi Biaya</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono for technical figures -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        techblue: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1E3A8A',
+                            900: '#0F2A56',
+                            950: '#091936',
+                        },
+                        crimson: {
+                            50: '#FEF2F2',
+                            100: '#FEE2E2',
+                            500: '#EF4444',
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Architectural Blueprint Grid Patterns (Putih - Biru Teknik) */
+        .blueprint-hero {
+            background-color: #FFFFFF;
+            background-image: 
+                linear-gradient(to right, rgba(29, 78, 216, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(29, 78, 216, 0.06) 1px, transparent 1px),
+                linear-gradient(to right, rgba(15, 42, 86, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 42, 86, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+        }
+
+        .blueprint-dark {
+            background-color: #0F2A56;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to right, rgba(29, 78, 216, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(29, 78, 216, 0.25) 1px, transparent 1px);
+            background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+        }
+
+        .blueprint-light {
+            background-color: #F8FAFC;
+            background-image: 
+                linear-gradient(to right, rgba(15, 42, 86, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 42, 86, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Custom Range Slider (Biru Teknik & Merah Tegas) */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #DC2626;
+            border: 3px solid #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+            margin-top: -7px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased selection:bg-crimson-600 selection:text-white">
+
+    <!-- ================= NAVBAR (BIRU TEKNIK + AKSEN PUTIH & MERAH) ================= -->
+    <header class="sticky top-0 z-40 bg-techblue-900/95 backdrop-blur-md border-b border-techblue-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center text-techblue-900 shadow-md group-hover:scale-105 transition-transform relative">
+                        <i data-lucide="compass" class="w-6 h-6 stroke-[2.5] text-techblue-700"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-crimson-600 border-2 border-techblue-900"></span>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-white block leading-none">RAB <span class="text-crimson-500">CONSULTANT</span></span>
+                        <span class="text-[11px] text-blue-200 tracking-wider uppercase font-medium">Konstruksi & Quantity Surveyor</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2 text-sm font-medium">
+                    <a href="#home" class="px-3 py-2 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition">Home</a>
+                    <a href="#tentang" class="px-3 py-2 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition">Tentang Kami</a>
+                    <a href="#layanan" class="px-3 py-2 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition">Layanan Jasa</a>
+                    <a href="#kalkulator" class="px-3 py-2 rounded-lg text-white bg-techblue-700/80 border border-blue-400/30 hover:bg-techblue-700 transition flex items-center gap-1.5">
+                        <i data-lucide="calculator" class="w-4 h-4 text-crimson-400"></i> Estimasi Biaya
+                    </a>
+                    <a href="#portofolio" class="px-3 py-2 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition">Portofolio Proyek</a>
+                    <a href="#artikel" class="px-3 py-2 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition">Informasi & Artikel</a>
+                </nav>
+
+                <!-- CTA Desktop (Merah Tegas) -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="#pemesanan" class="px-5 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md shadow-crimson-600/30 transition flex items-center gap-2">
+                        <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                        Pesan Jasa
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl bg-techblue-800 text-white hover:bg-techblue-700 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-techblue-900 border-t border-techblue-800 px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-blue-100 hover:bg-techblue-800 hover:text-white">1. Home (Beranda)</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-blue-100 hover:bg-techblue-800 hover:text-white">2. Tentang Kami</a>
+            <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-blue-100 hover:bg-techblue-800 hover:text-white">3. Layanan Jasa & Tarif</a>
+            <a href="#kalkulator" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-white bg-techblue-800 border border-blue-500/30">4. Kalkulator Estimasi Biaya</a>
+            <a href="#portofolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-blue-100 hover:bg-techblue-800 hover:text-white">5. Portofolio Proyek</a>
+            <a href="#artikel" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-blue-100 hover:bg-techblue-800 hover:text-white">6. Informasi & Artikel</a>
+            <div class="pt-3">
+                <a href="#pemesanan" class="mobile-link w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-base shadow-lg">
+                    <i data-lucide="send" class="w-4 h-4"></i> Konsultasi & Pemesanan Jasa
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= 1. HOME (BERANDA - PUTIH BERSIH, BIRU TEKNIK & MERAH TEGAS) ================= -->
+    <section id="home" class="blueprint-hero relative overflow-hidden border-b border-slate-200">
+        <!-- Top Accent Bar Merah-Biru -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-techblue-900 via-techblue-700 to-crimson-600"></div>
+
+        <!-- Subtle Background Glows -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-techblue-100/70 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-crimson-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-techblue-50 border border-techblue-200 text-techblue-900 text-xs sm:text-sm font-bold shadow-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-crimson-600 animate-pulse"></span>
+                        RAB Consultant Konstruksi • Standar SNI & AHSP
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight text-techblue-900 leading-[1.15]">
+                        Jasa Perhitungan <span class="text-techblue-700">Rencana Anggaran Biaya (RAB)</span> & <span class="text-crimson-600">Estimasi Konstruksi</span>
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Kendalikan anggaran pembangunan dan renovasi Anda secara presisi. Kami membantu pemilik rumah, kontraktor, dan pengembang menyusun dokumen RAB, perhitungan volume pekerjaan (BQ), serta Analisis Harga Satuan Pekerjaan (AHSP) yang akurat, transparan, dan terstruktur.
+                    </p>
+
+                    <!-- Hero CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#pemesanan" class="px-7 py-4 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-base shadow-lg shadow-crimson-600/25 transition flex items-center justify-center gap-2.5">
+                            <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+                            Konsultasi Sekarang
+                        </a>
+                        <a href="#kalkulator" class="px-7 py-4 rounded-xl bg-techblue-900 hover:bg-techblue-800 text-white font-semibold text-base shadow-md transition flex items-center justify-center gap-2.5">
+                            <i data-lucide="calculator" class="w-5 h-5 text-crimson-400"></i>
+                            Simulasi Estimasi Biaya
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-crimson-600 font-mono">100%</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-600">Acuan SNI & AHSP</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-techblue-900 font-mono">150+</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-600">Dokumen RAB Selesai</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-techblue-700 font-mono">2-4 Hari</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-600">Estimasi Pengerjaan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Blueprint Card Preview (Putih-Biru-Merah) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white border-2 border-techblue-900/15 rounded-2xl p-6 shadow-2xl relative">
+                        <!-- Top Card Header -->
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-crimson-600"></div>
+                                <div class="w-3 h-3 rounded-full bg-techblue-700"></div>
+                                <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                                <span class="text-xs font-mono font-bold text-techblue-900 ml-2">REKAP_RAB_PROYEK.XLSX</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-techblue-50 border border-techblue-200 text-techblue-800 text-xs font-bold">Terverifikasi SNI</span>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
+                                <div>
+                                    <span class="text-[11px] text-techblue-700 font-mono font-bold">DIVISI I</span>
+                                    <p class="font-bold text-techblue-900">Pekerjaan Persiapan & Tanah</p>
+                                </div>
+                                <span class="font-mono font-bold text-slate-800">Rp 28.450.000</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
+                                <div>
+                                    <span class="text-[11px] text-techblue-700 font-mono font-bold">DIVISI II</span>
+                                    <p class="font-bold text-techblue-900">Pekerjaan Struktur Beton Bertulang</p>
+                                </div>
+                                <span class="font-mono font-bold text-slate-800">Rp 184.200.000</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
+                                <div>
+                                    <span class="text-[11px] text-techblue-700 font-mono font-bold">DIVISI III</span>
+                                    <p class="font-bold text-techblue-900">Pasangan Dinding, Atap & Finishing</p>
+                                </div>
+                                <span class="font-mono font-bold text-slate-800">Rp 212.850.000</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
+                                <div>
+                                    <span class="text-[11px] text-techblue-700 font-mono font-bold">DIVISI IV</span>
+                                    <p class="font-bold text-techblue-900">Instalasi Mekanikal, Elektrikal & Plumbing</p>
+                                </div>
+                                <span class="font-mono font-bold text-slate-800">Rp 49.500.000</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t-2 border-slate-200 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500">Total Rekapitulasi Anggaran</p>
+                                <p class="text-xl sm:text-2xl font-extrabold text-crimson-600 font-mono">Rp 475.000.000</p>
+                            </div>
+                            <a href="#portofolio" class="text-xs font-bold text-white bg-techblue-900 hover:bg-techblue-800 px-4 py-2.5 rounded-xl transition shadow-sm">
+                                Contoh RAB →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Layanan Unggulan Highlight Bar -->
+            <div class="mt-16 pt-12 border-t border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+                    <div>
+                        <span class="text-crimson-600 font-bold text-xs uppercase tracking-widest">Fokus Keahlian Kami</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-techblue-900 mt-1">4 Layanan Unggulan Konstruksi</h2>
+                    </div>
+                    <a href="#layanan" class="text-sm font-bold text-techblue-700 hover:text-crimson-600 inline-flex items-center gap-1 transition">
+                        Lihat Daftar Tarif Lengkap <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white border border-slate-200 hover:border-techblue-700 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-techblue-900 text-white flex items-center justify-center mb-4">
+                            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-techblue-900 mb-1.5">Perhitungan RAB</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Penyusunan rencana anggaran biaya lengkap per divisi pekerjaan beserta daftar kebutuhan material dan upah.</p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 hover:border-techblue-700 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-techblue-700 text-white flex items-center justify-center mb-4">
+                            <i data-lucide="ruler" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-techblue-900 mb-1.5">Perhitungan Volume (BQ)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Menghitung rincian kuantitas item pekerjaan dari gambar denah, potongan, dan detail struktur secara presisi.</p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 hover:border-techblue-700 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-crimson-600 text-white flex items-center justify-center mb-4">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-techblue-900 mb-1.5">Analisis Harga Satuan</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Penyusunan AHSP berdasarkan koefisien SNI terbaru disesuaikan dengan harga material & upah lokal daerah.</p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 hover:border-techblue-700 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-techblue-50 text-techblue-900 border border-techblue-200 flex items-center justify-center mb-4">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-crimson-600"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-techblue-900 mb-1.5">Estimasi Biaya Konstruksi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Taksiran cepat dan terukur untuk persiapan dana bangun rumah baru, ruko, maupun renovasi bangunan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2. TENTANG KAMI & TARGET PENGGUNA ================= -->
+    <section id="tentang" class="py-20 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Visual & Founder Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-techblue-900">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x550/0F2A56/FFFFFF?text=RAB+Consultant+Konstruksi'"
+                             alt="Perencanaan Teknik Sipil dan RAB" 
+                             class="w-full h-68 object-cover opacity-90">
+                        <div class="p-6 bg-techblue-900 text-white border-t-4 border-crimson-600">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-blue-200">Identitas Penyusun & Konsultan</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-crimson-600 text-white text-xs font-mono font-bold">TEKNIK SIPIL R1</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Haikal Saputra</h3>
+                            <p class="text-sm text-blue-200 font-mono mt-0.5">NIM: 2511102443072</p>
+                            <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                                Mengintegrasikan disiplin ilmu Teknik Sipil, analisis struktur bangunan, dan manajemen biaya konstruksi dalam layanan konsultasi RAB berbasis digital.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Keunggulan Layanan Badges -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-start gap-3">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-techblue-700 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-techblue-900">Akurat Sesuai SNI</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Mengacu pada koefisien AHSP terbaru.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-start gap-3">
+                            <i data-lucide="eye" class="w-6 h-6 text-crimson-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-techblue-900">Transparan</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Rincian volume & harga satuan terbuka.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-start gap-3">
+                            <i data-lucide="clock" class="w-6 h-6 text-techblue-700 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-techblue-900">Tepat Waktu</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Jadwal pengerjaan jelas & terukur.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex items-start gap-3">
+                            <i data-lucide="headphones" class="w-6 h-6 text-crimson-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-techblue-900">Konsultasi Ahli</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Pendampingan revisi & diskusi teknis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Profile, Visi, Misi & Target Pengguna -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider">Tentang RAB Consultant</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-techblue-900 mt-2 leading-tight">
+                            Mitra Profesional Perencanaan Anggaran & Biaya Konstruksi
+                        </h2>
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed text-base">
+                        <strong>RAB Consultant Konstruksi</strong> adalah website penyedia jasa perhitungan anggaran konstruksi yang dirancang untuk membantu masyarakat, kontraktor, dan pengembang merencanakan kebutuhan biaya pembangunan secara lebih terstruktur. Setiap item pekerjaan dihitung berdasarkan gambar kerja dan survei harga material upah terkini agar terhindar dari risiko <em>over-budget</em>.
+                    </p>
+
+                    <!-- Visi & Misi Boxes -->
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-techblue-900 text-white shadow-lg">
+                            <div class="w-10 h-10 rounded-lg bg-crimson-600 text-white flex items-center justify-center mb-4">
+                                <i data-lucide="target" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Visi Kami</h3>
+                            <p class="text-sm text-blue-100 leading-relaxed">
+                                Menjadi konsultan penyedia jasa perhitungan anggaran konstruksi terpercaya yang mengedepankan akurasi teknis, transparansi biaya, dan kemudahan akses layanan digital.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-white border border-slate-200 text-techblue-900 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-techblue-700 text-white flex items-center justify-center mb-4">
+                                <i data-lucide="list-checks" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Misi Kami</h3>
+                            <ul class="text-sm text-slate-700 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-crimson-600 font-bold">•</span>
+                                    <span>Menyusun dokumen RAB dan volume pekerjaan secara presisi sesuai standar SNI.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-crimson-600 font-bold">•</span>
+                                    <span>Membantu efisiensi anggaran klien tanpa mengurangi mutu struktur bangunan.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-crimson-600 font-bold">•</span>
+                                    <span>Menyediakan edukasi estimasi biaya konstruksi bagi masyarakat & mahasiswa.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Target Pengguna Utama (4 Segmen dari PDF) -->
+                    <div class="pt-4">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-techblue-900 mb-3">Target Pengguna Layanan Kami:</h3>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-techblue-50 text-techblue-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="home" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-techblue-900">Pemilik Rumah</p>
+                                    <p class="text-xs text-slate-500">Estimasi bangun baru & renovasi rumah</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-crimson-50 text-crimson-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="hard-hat" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-techblue-900">Kontraktor</p>
+                                    <p class="text-xs text-slate-500">Penyusunan RAB penawaran & BQ proyek</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-techblue-50 text-techblue-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-techblue-900">Pengembang Properti</p>
+                                    <p class="text-xs text-slate-500">Perencanaan anggaran kavling & ruko</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-crimson-50 text-crimson-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-techblue-900">Mahasiswa Teknik Sipil</p>
+                                    <p class="text-xs text-slate-500">Referensi perhitungan volume & AHSP</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. LAYANAN JASA & DAFTAR HARGA ================= -->
+    <section id="layanan" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider">Layanan Jasa Profesional</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-techblue-900 mt-2">Rincian Layanan & Daftar Tarif Jasa</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Kami melayani berbagai kebutuhan penyusunan dokumen biaya proyek mulai dari tahap pra-rencana hingga dokumen siap tender dengan skema harga transparan.
+                </p>
+            </div>
+
+            <!-- 4 Detailed Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                <!-- Service 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-techblue-700 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-techblue-900 text-white flex items-center justify-center mb-5 shadow-md">
+                            <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-techblue-900 mb-2">Perhitungan RAB</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Penyusunan Rencana Anggaran Biaya lengkap mencakup rekapitulasi biaya, rincian per divisi pekerjaan, hingga kebutuhan material dan upah tenaga kerja.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200">
+                        <span class="text-xs font-bold text-techblue-800 bg-techblue-100 px-3 py-1 rounded-full">Output: Excel (.xlsx) & PDF</span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-techblue-700 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-techblue-700 text-white flex items-center justify-center mb-5 shadow-md">
+                            <i data-lucide="ruler" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-techblue-900 mb-2">Perhitungan Volume Pekerjaan</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Perhitungan detail kuantitas/volume tiap elemen bangunan (<em>Bill of Quantities / BQ</em>) dari gambar kerja arsitektur, struktur, dan MEP secara presisi.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200">
+                        <span class="text-xs font-bold text-techblue-800 bg-techblue-100 px-3 py-1 rounded-full">Include: Back-up Data Volume</span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-crimson-600 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-crimson-600 text-white flex items-center justify-center mb-5 shadow-md">
+                            <i data-lucide="layers" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-techblue-900 mb-2">Analisis Harga Satuan (AHSP)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Penyusunan analisis harga satuan per m¹, m², m³, atau titik berdasarkan koefisien SNI/Permen PUPR disesuaikan dengan harga pasar daerah proyek.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200">
+                        <span class="text-xs font-bold text-crimson-700 bg-crimson-100 px-3 py-1 rounded-full">Standar SNI & Harga Lokal</span>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-techblue-700 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-techblue-900 text-crimson-400 flex items-center justify-center mb-5 shadow-md">
+                            <i data-lucide="trending-up" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-techblue-900 mb-2">Estimasi Biaya Konstruksi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Perhitungan taksiran biaya pembangunan baru maupun renovasi rumah/gedung untuk membantu klien menyiapkan dana sebelum tahap desain detail.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200">
+                        <span class="text-xs font-bold text-techblue-800 bg-techblue-100 px-3 py-1 rounded-full">Cepat & Konsultatif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Harga Layanan (Pricing Table) -->
+            <div class="blueprint-light rounded-3xl p-6 sm:p-10 shadow-md border border-slate-200">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="px-3.5 py-1 rounded-full bg-crimson-100 text-crimson-700 text-xs font-bold uppercase tracking-wider">Skema Biaya Jasa</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-techblue-900 mt-2">Pilih Paket Layanan Perhitungan</h3>
+                    <p class="text-sm text-slate-600 mt-2">Klik tombol paket di bawah untuk langsung mengisi formulir pemesanan jasa.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Paket 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:border-techblue-700 transition shadow-sm">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-techblue-700">Paket Hemat</span>
+                            <h4 class="text-xl font-bold text-techblue-900 mt-1">Rumah Tinggal & Renovasi</h4>
+                            <div class="my-5 pb-5 border-b border-slate-100">
+                                <span class="text-3xl font-extrabold text-techblue-900 font-mono">Rp 7.500</span>
+                                <span class="text-sm text-slate-500">/ m² luas bangunan</span>
+                                <p class="text-xs text-slate-400 mt-1">*Minimal luas perhitungan 45 m²</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> Rekapitulasi RAB Lengkap</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> Perhitungan Volume Pekerjaan</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> Daftar Kebutuhan Material & Upah</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> File Editable Excel & PDF</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> 2x Revisi Penyesuaian Budget</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectPackage('Perhitungan RAB', 'Paket Rumah Tinggal & Renovasi (Rp 7.500/m²)')" class="w-full py-3.5 px-5 rounded-xl border-2 border-techblue-900 text-techblue-900 hover:bg-techblue-900 hover:text-white font-bold text-sm transition">
+                            Pilih Paket Ini
+                        </button>
+                    </div>
+
+                    <!-- Paket 2 (Featured - Biru Teknik + Badge & CTA Merah Tegas) -->
+                    <div class="rounded-2xl bg-techblue-900 text-white p-7 flex flex-col justify-between shadow-2xl relative ring-4 ring-crimson-600/25">
+                        <div class="absolute -top-3.5 right-6 bg-crimson-600 text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wide shadow">
+                            Paling Diminati
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase text-blue-300">Paket Profesional</span>
+                            <h4 class="text-xl font-bold text-white mt-1">Ruko, Kos & Bangunan Komersial</h4>
+                            <div class="my-5 pb-5 border-b border-techblue-800">
+                                <span class="text-3xl font-extrabold text-white font-mono">Rp 10.000</span>
+                                <span class="text-sm text-blue-200">/ m² luas bangunan</span>
+                                <p class="text-xs text-blue-300 mt-1">*Termasuk struktur bertulang & MEP</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-blue-100 mb-8">
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson-400 shrink-0"></i> Semua Fitur Paket Rumah Tinggal</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson-400 shrink-0"></i> Analisis Harga Satuan (AHSP) SNI</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson-400 shrink-0"></i> Back-up Sheet Pembesian & Beton</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson-400 shrink-0"></i> Kurva-S & Jadwal Pelaksanaan (Time Schedule)</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson-400 shrink-0"></i> 3x Revisi & Konsultasi Prioritas</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectPackage('Perhitungan RAB', 'Paket Ruko, Kos & Komersial (Rp 10.000/m²)')" class="w-full py-3.5 px-5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-extrabold text-sm shadow-lg transition">
+                            Pilih Paket Profesional
+                        </button>
+                    </div>
+
+                    <!-- Paket 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:border-techblue-700 transition shadow-sm">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-techblue-700">Paket Korporat / Tender</span>
+                            <h4 class="text-xl font-bold text-techblue-900 mt-1">Proyek Kontraktor & Infrastruktur</h4>
+                            <div class="my-5 pb-5 border-b border-slate-100">
+                                <span class="text-3xl font-extrabold text-techblue-900 font-mono">Custom</span>
+                                <span class="text-sm text-slate-500">/ sesuai kompleksitas</span>
+                                <p class="text-xs text-slate-400 mt-1">*Mulai dari Rp 1.500.000 / proyek</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> Penyusunan Dokumen Penawaran Tender</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> Bill of Quantities (BQ) Kosong & Terisi</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> Analisis Koefisien Alat Berat & Upah</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> Rekapitulasi Bobot Pekerjaan</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-techblue-700 shrink-0"></i> Pendampingan Klarifikasi Teknis</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectPackage('Analisis Harga Satuan', 'Paket Proyek Kontraktor & Tender (Custom)')" class="w-full py-3.5 px-5 rounded-xl border-2 border-techblue-900 text-techblue-900 hover:bg-techblue-900 hover:text-white font-bold text-sm transition">
+                            Konsultasi Paket Tender
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. KALKULATOR ESTIMASI BIAYA KONSTRUKSI ================= -->
+    <section id="kalkulator" class="py-20 blueprint-dark text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-crimson-600 text-white text-xs font-bold uppercase tracking-wider shadow">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Simulasi Interaktif Real-Time
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-3">Kalkulator Estimasi Biaya Konstruksi</h2>
+                <p class="text-blue-100 mt-3 text-sm sm:text-base">
+                    Dapatkan gambaran awal kebutuhan anggaran pembangunan atau renovasi bangunan Anda secara instan berdasarkan parameter luas, jenis pekerjaan, dan spesifikasi material.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Input Controls (Left 7 cols) -->
+                <div class="lg:col-span-7 bg-techblue-950/80 border border-blue-400/25 rounded-3xl p-6 sm:p-8 space-y-6 backdrop-blur-sm">
+                    <!-- 1. Jenis Pekerjaan -->
+                    <div>
+                        <label class="block text-sm font-bold text-white mb-2.5">1. Pilih Jenis Pekerjaan Konstruksi</label>
+                        <div class="grid sm:grid-cols-2 gap-3" id="calc-type-group">
+                            <button type="button" data-type="bangun_rumah" data-base="4200000" class="calc-type-btn active text-left p-4 rounded-xl border-2 border-crimson-500 bg-crimson-600/20 transition">
+                                <p class="font-bold text-white text-sm">Bangun Baru Rumah Tinggal</p>
+                                <p class="text-xs text-blue-200 mt-0.5">Konstruksi dari nol hingga serah terima</p>
+                            </button>
+                            <button type="button" data-type="renovasi" data-base="2800000" class="calc-type-btn text-left p-4 rounded-xl border border-blue-400/30 bg-techblue-900/60 hover:border-blue-300 transition">
+                                <p class="font-bold text-white text-sm">Renovasi Bangunan</p>
+                                <p class="text-xs text-blue-200 mt-0.5">Perbaikan struktur, atap & peremajaan</p>
+                            </button>
+                            <button type="button" data-type="ruko" data-base="4800000" class="calc-type-btn text-left p-4 rounded-xl border border-blue-400/30 bg-techblue-900/60 hover:border-blue-300 transition">
+                                <p class="font-bold text-white text-sm">Ruko / Gedung Komersial</p>
+                                <p class="text-xs text-blue-200 mt-0.5">Bangunan usaha bentang lebar & bertingkat</p>
+                            </button>
+                            <button type="button" data-type="infrastruktur" data-base="3400000" class="calc-type-btn text-left p-4 rounded-xl border border-blue-400/30 bg-techblue-900/60 hover:border-blue-300 transition">
+                                <p class="font-bold text-white text-sm">Gudang / Infrastruktur Baja</p>
+                                <p class="text-xs text-blue-200 mt-0.5">Struktur baja WF, lantai beton & dinding</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Luas Bangunan -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calc-area-range" class="text-sm font-bold text-white">2. Total Luas Bangunan (m²)</label>
+                            <div class="flex items-center gap-2 bg-white text-techblue-900 rounded-lg px-3 py-1 shadow-inner">
+                                <input type="number" id="calc-area-input" value="100" min="20" max="2000" class="w-20 bg-transparent text-right font-mono font-extrabold text-crimson-600 focus:outline-none">
+                                <span class="text-xs text-techblue-900 font-mono font-bold">m²</span>
+                            </div>
+                        </div>
+                        <input type="range" id="calc-area-range" min="20" max="500" step="5" value="100" class="w-full">
+                        <div class="flex justify-between text-xs text-blue-200 font-mono mt-1">
+                            <span>20 m²</span>
+                            <span>150 m²</span>
+                            <span>300 m²</span>
+                            <span>500+ m²</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Jumlah Lantai -->
+                    <div>
+                        <label class="block text-sm font-bold text-white mb-2.5">3. Jumlah Lantai Bangunan</label>
+                        <div class="grid grid-cols-3 gap-3" id="calc-floor-group">
+                            <button type="button" data-floor="1" data-mult="1.0" class="calc-floor-btn py-3 px-4 rounded-xl border-2 border-crimson-500 bg-crimson-600/20 font-bold text-sm text-white transition">
+                                1 Lantai
+                            </button>
+                            <button type="button" data-floor="2" data-mult="1.15" class="calc-floor-btn py-3 px-4 rounded-xl border border-blue-400/30 bg-techblue-900/60 font-semibold text-sm text-blue-100 hover:border-blue-300 transition">
+                                2 Lantai (+Struktur)
+                            </button>
+                            <button type="button" data-floor="3" data-mult="1.28" class="calc-floor-btn py-3 px-4 rounded-xl border border-blue-400/30 bg-techblue-900/60 font-semibold text-sm text-blue-100 hover:border-blue-300 transition">
+                                3+ Lantai
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Kualitas Spesifikasi Material -->
+                    <div>
+                        <label class="block text-sm font-bold text-white mb-2.5">4. Kualitas Spesifikasi Bangunan</label>
+                        <div class="grid sm:grid-cols-3 gap-3" id="calc-spec-group">
+                            <button type="button" data-spec="Standar" data-mult="0.88" class="calc-spec-btn p-3.5 rounded-xl border border-blue-400/30 bg-techblue-900/60 text-left hover:border-blue-300 transition">
+                                <p class="font-bold text-sm text-white">Standar</p>
+                                <p class="text-[11px] text-blue-200 mt-0.5">Keramik 40x40, bata ringan, cat standar</p>
+                            </button>
+                            <button type="button" data-spec="Menengah (SNI)" data-mult="1.0" class="calc-spec-btn p-3.5 rounded-xl border-2 border-crimson-500 bg-crimson-600/20 text-left transition">
+                                <p class="font-bold text-sm text-white">Menengah (SNI)</p>
+                                <p class="text-[11px] text-blue-100 mt-0.5">Granit 60x60, baja ringan, sanitair merk</p>
+                            </button>
+                            <button type="button" data-spec="Mewah" data-mult="1.32" class="calc-spec-btn p-3.5 rounded-xl border border-blue-400/30 bg-techblue-900/60 text-left hover:border-blue-300 transition">
+                                <p class="font-bold text-sm text-white">Mewah</p>
+                                <p class="text-[11px] text-blue-200 mt-0.5">Granit HT 80x80, kusen aluminium/jati</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Result Card (Right 5 cols - Putih Bersih dengan Sorotan Merah Tegas) -->
+                <div class="lg:col-span-5 bg-white text-techblue-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-white">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-crimson-600">Hasil Simulasi Awal</span>
+                            <h3 class="text-xl font-extrabold text-techblue-900">Estimasi Anggaran Biaya</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-techblue-50 text-techblue-700 border border-techblue-200 flex items-center justify-center">
+                            <i data-lucide="banknote" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <!-- Main Total Price Box -->
+                    <div class="bg-slate-50 border-2 border-techblue-900/15 rounded-2xl p-5 mb-5">
+                        <p class="text-xs font-semibold text-slate-500">Perkiraan Total Biaya Konstruksi:</p>
+                        <p id="calc-total-output" class="text-2xl sm:text-3xl font-extrabold text-crimson-600 font-mono mt-1">Rp 420.000.000</p>
+                        <div class="mt-3 pt-3 border-t border-slate-200 flex justify-between text-xs text-slate-600">
+                            <span>Harga Satuan per m²:</span>
+                            <span id="calc-unit-output" class="font-mono font-bold text-techblue-900">Rp 4.200.000 / m²</span>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Estimasi -->
+                    <div class="space-y-2.5 mb-6">
+                        <p class="text-xs font-bold uppercase text-slate-500">Proporsi Estimasi Komponen Pekerjaan:</p>
+                        <div class="flex justify-between items-center text-sm p-2.5 rounded-lg bg-techblue-50/70 border border-techblue-100">
+                            <span class="text-slate-700">Persiapan & Struktur (38%)</span>
+                            <span id="calc-break-struktur" class="font-mono font-bold text-techblue-900">Rp 159.600.000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm p-2.5 rounded-lg bg-techblue-50/70 border border-techblue-100">
+                            <span class="text-slate-700">Arsitektur & Finishing (47%)</span>
+                            <span id="calc-break-arsitektur" class="font-mono font-bold text-techblue-900">Rp 197.400.000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm p-2.5 rounded-lg bg-techblue-50/70 border border-techblue-100">
+                            <span class="text-slate-700">Mekanikal, Elektrikal & Plumbing (15%)</span>
+                            <span id="calc-break-mep" class="font-mono font-bold text-techblue-900">Rp 63.000.000</span>
+                        </div>
+                    </div>
+
+                    <!-- Mandatory Disclaimer from PDF -->
+                    <div class="p-3.5 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-900 text-xs leading-relaxed mb-6 flex gap-2.5">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-crimson-600 shrink-0 mt-0.5"></i>
+                        <p>
+                            <strong>Disclaimer:</strong> Hasil perhitungan ini bersifat estimasi awal dan memerlukan verifikasi gambar kerja serta survei harga material oleh tim <strong>RAB Consultant</strong>.
+                        </p>
+                    </div>
+
+                    <button onclick="applyCalcToOrder()" class="w-full py-4 px-6 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-lg shadow-crimson-600/25 transition flex items-center justify-center gap-2">
+                        <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
+                        Hitung RAB Detail dari Simulasi Ini
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. PORTOFOLIO PROYEK ================= -->
+    <section id="portofolio" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider">Rekam Jejak & Contoh Dokumen</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-techblue-900 mt-2">Portofolio Proyek RAB</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">
+                        Lihat berbagai contoh proyek yang telah kami susun Rencana Anggaran Biayanya beserta pratinjau tabel rincian volume & harga satuan.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons (Rumah Tinggal, Ruko/Komersial, Renovasi, Infrastruktur) -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl bg-techblue-900 text-white text-sm font-semibold transition">Semua</button>
+                    <button data-filter="rumah" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-techblue-50 hover:text-techblue-900 text-sm font-semibold transition">Rumah Tinggal</button>
+                    <button data-filter="komersial" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-techblue-50 hover:text-techblue-900 text-sm font-semibold transition">Ruko / Komersial</button>
+                    <button data-filter="renovasi" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-techblue-50 hover:text-techblue-900 text-sm font-semibold transition">Renovasi</button>
+                    <button data-filter="infrastruktur" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-techblue-50 hover:text-techblue-900 text-sm font-semibold transition">Infrastruktur</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="portfolio-grid">
+                <!-- Project 1: Rumah Tinggal -->
+                <div class="portfolio-item group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="rumah">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-techblue-900">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x400/0F2A56/FFFFFF?text=Rumah+Minimalis+2+Lantai'"
+                                 alt="RAB Rumah Minimalis 2 Lantai" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-techblue-900/95 text-white text-xs font-bold">Rumah Tinggal</span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-crimson-600"></i> Samarinda • Luas 165 m²
+                            </div>
+                            <h3 class="text-base font-bold text-techblue-900 mb-2">RAB Rumah Modern Minimalis 2 Lantai</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">Struktur beton bertulang K-250, arsitektur finishing granit, dan instalasi MEP lengkap.</p>
+                            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
+                                <span class="text-[11px] text-slate-500">Nilai RAB:</span>
+                                <span class="font-mono font-bold text-sm text-crimson-600">Rp 742.500.000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openRabModal(0)" class="w-full py-2.5 rounded-xl bg-techblue-900 hover:bg-techblue-800 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i data-lucide="table" class="w-4 h-4 text-crimson-400"></i> Pratinjau Tabel RAB
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Ruko / Komersial -->
+                <div class="portfolio-item group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="komersial">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-techblue-900">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x400/1D4ED8/FFFFFF?text=Ruko+3+Lantai+Komersial'"
+                                 alt="RAB Ruko 3 Lantai" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-crimson-600 text-white text-xs font-bold">Ruko / Komersial</span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-crimson-600"></i> Balikpapan • Luas 360 m²
+                            </div>
+                            <h3 class="text-base font-bold text-techblue-900 mb-2">RAB & AHSP Ruko Komersial 3 Lantai</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">Perhitungan Bill of Quantities (BQ) tender kontraktor termasuk pondasi mini pile.</p>
+                            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
+                                <span class="text-[11px] text-slate-500">Nilai RAB:</span>
+                                <span class="font-mono font-bold text-sm text-crimson-600">Rp 1.680.000.000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openRabModal(1)" class="w-full py-2.5 rounded-xl bg-techblue-900 hover:bg-techblue-800 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i data-lucide="table" class="w-4 h-4 text-crimson-400"></i> Pratinjau Tabel RAB
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: Renovasi -->
+                <div class="portfolio-item group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="renovasi">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-techblue-900">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x400/0F2A56/FFFFFF?text=Renovasi+Atap+%26+Fasad'"
+                                 alt="RAB Renovasi Rumah" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-techblue-700 text-white text-xs font-bold">Renovasi</span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-crimson-600"></i> Tenggarong • Luas 95 m²
+                            </div>
+                            <h3 class="text-base font-bold text-techblue-900 mb-2">RAB Renovasi Atap Baja Ringan & Fasad</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">Bongkaran eksisting, rangka atap baja ringan C75, plafon PVC, dan cat eksterior.</p>
+                            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
+                                <span class="text-[11px] text-slate-500">Nilai RAB:</span>
+                                <span class="font-mono font-bold text-sm text-crimson-600">Rp 185.400.000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openRabModal(2)" class="w-full py-2.5 rounded-xl bg-techblue-900 hover:bg-techblue-800 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i data-lucide="table" class="w-4 h-4 text-crimson-400"></i> Pratinjau Tabel RAB
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4: Infrastruktur -->
+                <div class="portfolio-item group bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="infrastruktur">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-techblue-900">
+                            <img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x400/B91C1C/FFFFFF?text=Jalan+Beton+%26+Drainase'"
+                                 alt="RAB Infrastruktur Jalan & Drainase" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-crimson-700 text-white text-xs font-bold">Infrastruktur</span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-crimson-600"></i> Samarinda • Panjang 250 m¹
+                            </div>
+                            <h3 class="text-base font-bold text-techblue-900 mb-2">RAB Jalan Beton Kawasan & Saluran U-Ditch</h3>
+                            <p class="text-xs text-slate-600 mb-4 leading-relaxed">Perkerasan jalan beton K-300 tebal 20 cm, pemasangan U-Ditch precast, dan pemadatan.</p>
+                            <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
+                                <span class="text-[11px] text-slate-500">Nilai RAB:</span>
+                                <span class="font-mono font-bold text-sm text-crimson-600">Rp 615.000.000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openRabModal(3)" class="w-full py-2.5 rounded-xl bg-techblue-900 hover:bg-techblue-800 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i data-lucide="table" class="w-4 h-4 text-crimson-400"></i> Pratinjau Tabel RAB
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. INFORMASI & ARTIKEL EDUKASI ================= -->
+    <section id="artikel" class="py-20 blueprint-light border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider">Pusat Edukasi Konstruksi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-techblue-900 mt-2">Informasi & Artikel Seputar RAB</h2>
+                <p class="text-slate-600 mt-3">
+                    Pelajari panduan dasar penyusunan anggaran, perhitungan volume pekerjaan, AHSP, material bangunan, dan tips mengendalikan biaya proyek.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x360/0F2A56/FFFFFF?text=Panduan+Menyusun+RAB'"
+                             alt="Cara Menyusun RAB" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-crimson-600 uppercase">Panduan Dasar</span>
+                            <h3 class="text-lg font-bold text-techblue-900 mt-1 mb-2 leading-snug">Cara Membaca & Menyusun RAB Bangunan yang Akurat</h3>
+                            <p class="text-sm text-slate-600 line-clamp-3">
+                                Mengenal komponen utama dalam Rencana Anggaran Biaya mulai dari uraian pekerjaan, satuan, volume, hingga rumus perkalian harga satuan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="openArticleModal(0)" class="text-sm font-bold text-techblue-700 hover:text-crimson-600 inline-flex items-center gap-1.5 transition">
+                            Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x360/1D4ED8/FFFFFF?text=Analisis+Harga+Satuan+SNI'"
+                             alt="Pentingnya AHSP" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-techblue-700 uppercase">Standar Teknik Sipil</span>
+                            <h3 class="text-lg font-bold text-techblue-900 mt-1 mb-2 leading-snug">Pentingnya Analisis Harga Satuan Pekerjaan (AHSP) dalam Konstruksi</h3>
+                            <p class="text-sm text-slate-600 line-clamp-3">
+                                Bagaimana koefisien tenaga kerja, bahan, dan peralatan menurut standar SNI menentukan kewajaran harga borongan suatu proyek.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="openArticleModal(1)" class="text-sm font-bold text-techblue-700 hover:text-crimson-600 inline-flex items-center gap-1.5 transition">
+                            Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x360/DC2626/FFFFFF?text=Tips+Hitung+Volume+Proyek'"
+                             alt="Tips Menghitung Volume" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-crimson-600 uppercase">Manajemen Biaya</span>
+                            <h3 class="text-lg font-bold text-techblue-900 mt-1 mb-2 leading-snug">5 Tips Menghitung Volume & Material agar Proyek Tidak Over-Budget</h3>
+                            <p class="text-sm text-slate-600 line-clamp-3">
+                                Kesalahan kecil dalam membaca gambar denah dan potongan sering menyebabkan selisih material. Simak langkah verifikasi volume yang tepat.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <button onclick="openArticleModal(2)" class="text-sm font-bold text-techblue-700 hover:text-crimson-600 inline-flex items-center gap-1.5 transition">
+                            Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. HUBUNGI KAMI / PEMESANAN JASA ONLINE ================= -->
+    <section id="pemesanan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider">Mulai Konsultasi Proyek Anda</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-techblue-900 mt-2">Formulir Pemesanan Jasa & Upload Dokumen</h2>
+                <p class="text-slate-600 mt-3">
+                    Lengkapi data proyek di bawah ini dan unggah denah atau gambar kerja Anda (DWG/PDF/JPG). Tim kami akan segera mengirimkan penawaran resmi.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- Contact Info & Alur Pemesanan (Left 4 cols - Biru Teknik + Merah) -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-techblue-900 text-white rounded-3xl p-7 shadow-xl space-y-6 border-t-4 border-crimson-600">
+                        <h3 class="text-xl font-bold border-b border-techblue-800 pb-4">Informasi Kontak & Kantor</h3>
+                        
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 text-crimson-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">Alamat Studio Konsultan</p>
+                                    <p class="text-blue-200 mt-0.5">Jl. Ir. H. Juanda, Komplek Teknik Sipil, Samarinda, Kalimantan Timur</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">WhatsApp Admin</p>
+                                    <p class="text-blue-200 font-mono mt-0.5">+62 812-5544-3072</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 text-blue-300 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">Email Resmi</p>
+                                    <p class="text-blue-200 mt-0.5">admin@rabconsultant.id</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-techblue-800">
+                            <p class="text-xs font-bold uppercase tracking-wider text-crimson-400 mb-3">Tahapan Pemesanan Jasa:</p>
+                            <ol class="space-y-2.5 text-xs text-blue-100">
+                                <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-crimson-600 text-white font-bold flex items-center justify-center shrink-0">1</span> Isi formulir & upload denah/gambar</li>
+                                <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-crimson-600 text-white font-bold flex items-center justify-center shrink-0">2</span> Verifikasi luasan & konfirmasi biaya jasa</li>
+                                <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-crimson-600 text-white font-bold flex items-center justify-center shrink-0">3</span> Proses perhitungan volume & AHSP</li>
+                                <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-crimson-600 text-white font-bold flex items-center justify-center shrink-0">4</span> Penyerahan dokumen RAB (Excel & PDF)</li>
+                            </ol>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="https://wa.me/6281255443072?text=Halo%20Admin%20RAB%20Consultant,%20saya%20ingin%20konsultasi%20perhitungan%20RAB." 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-md">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i> Chat WhatsApp Direct
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Online Order & Document Upload Form (Right 8 cols) -->
+                <div class="lg:col-span-8 bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                    <form id="order-form" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="order-name" class="block text-sm font-bold text-techblue-900 mb-1.5">Nama Lengkap / Perusahaan <span class="text-crimson-600">*</span></label>
+                                <input type="text" id="order-name" required placeholder="Contoh: Budi Santoso / CV. Karya Konstruksi" 
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-techblue-700 focus:ring-2 focus:ring-techblue-700/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="order-wa" class="block text-sm font-bold text-techblue-900 mb-1.5">Nomor WhatsApp Aktif <span class="text-crimson-600">*</span></label>
+                                <input type="tel" id="order-wa" required placeholder="Contoh: 081234567890" 
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-techblue-700 focus:ring-2 focus:ring-techblue-700/20 outline-none text-sm font-mono">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="order-email" class="block text-sm font-bold text-techblue-900 mb-1.5">Alamat Email</label>
+                                <input type="email" id="order-email" placeholder="nama@email.com" 
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-techblue-700 focus:ring-2 focus:ring-techblue-700/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="order-category" class="block text-sm font-bold text-techblue-900 mb-1.5">Kategori Pengguna <span class="text-crimson-600">*</span></label>
+                                <select id="order-category" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-techblue-700 focus:ring-2 focus:ring-techblue-700/20 outline-none text-sm">
+                                    <option value="Pemilik Rumah">Pemilik Rumah</option>
+                                    <option value="Kontraktor">Kontraktor</option>
+                                    <option value="Pengembang Properti">Pengembang Properti</option>
+                                    <option value="Mahasiswa Teknik Sipil">Mahasiswa Teknik Sipil</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="order-service" class="block text-sm font-bold text-techblue-900 mb-1.5">Pilihan Layanan Jasa <span class="text-crimson-600">*</span></label>
+                                <select id="order-service" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-techblue-700 focus:ring-2 focus:ring-techblue-700/20 outline-none text-sm font-semibold text-techblue-900">
+                                    <option value="Perhitungan RAB">Perhitungan RAB Lengkap</option>
+                                    <option value="Perhitungan Volume Pekerjaan">Perhitungan Volume Pekerjaan (BQ)</option>
+                                    <option value="Analisis Harga Satuan">Analisis Harga Satuan Pekerjaan (AHSP)</option>
+                                    <option value="Estimasi Biaya Konstruksi">Estimasi Biaya Pembangunan / Renovasi</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="order-location" class="block text-sm font-bold text-techblue-900 mb-1.5">Lokasi Proyek & Perkiraan Luas <span class="text-crimson-600">*</span></label>
+                                <input type="text" id="order-location" required placeholder="Contoh: Samarinda, Luas ± 120 m²" 
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-techblue-700 focus:ring-2 focus:ring-techblue-700/20 outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Formulir Upload Dokumen (Denah / Gambar Kerja) -->
+                        <div>
+                            <label class="block text-sm font-bold text-techblue-900 mb-1.5">Upload Dokumen Pendukung (Denah / Gambar Kerja DWG / PDF / JPG)</label>
+                            <div id="dropzone" class="border-2 border-dashed border-techblue-300 hover:border-crimson-600 bg-white rounded-2xl p-6 text-center cursor-pointer transition">
+                                <input type="file" id="order-file" class="hidden" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.xlsx,.zip">
+                                <div class="w-12 h-12 rounded-xl bg-techblue-50 text-techblue-700 flex items-center justify-center mx-auto mb-3">
+                                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                                </div>
+                                <p class="text-sm font-bold text-techblue-900">Klik untuk memilih file atau seret dokumen ke sini</p>
+                                <p class="text-xs text-slate-500 mt-1">Mendukung format AutoCAD (DWG), PDF, Gambar Denah (JPG/PNG), atau Excel (Maks. 25MB)</p>
+                                <div id="file-preview" class="hidden mt-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-techblue-50 border border-techblue-200 text-techblue-900 text-xs font-bold">
+                                    <i data-lucide="file-check" class="w-4 h-4 text-crimson-600"></i>
+                                    <span id="file-name-display">denah_rumah.pdf</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="order-notes" class="block text-sm font-bold text-techblue-900 mb-1.5">Catatan Tambahan / Spesifikasi Khusus</label>
+                            <textarea id="order-notes" rows="3" placeholder="Tuliskan detail permintaan, target waktu selesai, atau spesifikasi material yang diinginkan..." 
+                                      class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-techblue-700 focus:ring-2 focus:ring-techblue-700/20 outline-none text-sm"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <button type="submit" class="flex-1 py-4 px-6 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-extrabold text-base shadow-lg shadow-crimson-600/25 transition flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Kirim Permintaan Pemesanan
+                            </button>
+                            <button type="button" onclick="sendDirectWhatsApp()" class="py-4 px-6 rounded-xl bg-techblue-900 hover:bg-techblue-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+                                Konsultasi via WhatsApp
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Confirmation Box (Shown after submit) -->
+                    <div id="order-confirmation" class="hidden mt-6 p-6 rounded-2xl bg-techblue-50 border border-techblue-200 text-techblue-950">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-techblue-900 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-crimson-400"></i>
+                            </div>
+                            <div class="space-y-2 flex-1">
+                                <h4 class="font-extrabold text-lg text-techblue-900">Permintaan Pemesanan Berhasil Diterima!</h4>
+                                <p class="text-sm text-slate-700" id="confirm-summary-text">Terima kasih, data proyek Anda telah tercatat.</p>
+                                <div class="pt-2 flex flex-wrap gap-3">
+                                    <button type="button" id="confirm-wa-btn" class="px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold inline-flex items-center gap-2 transition shadow">
+                                        <i data-lucide="external-link" class="w-4 h-4"></i> Lanjutkan Konfirmasi ke WhatsApp Admin
+                                    </button>
+                                    <button type="button" onclick="resetOrderForm()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-techblue-900 text-xs font-bold hover:bg-slate-100 transition">
+                                        Buat Pesanan Baru
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-techblue-950 text-blue-200 border-t-4 border-crimson-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-techblue-800">
+                <!-- Col 1 -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-techblue-900">
+                            <i data-lucide="compass" class="w-6 h-6 stroke-[2.5] text-techblue-700"></i>
+                        </div>
+                        <span class="font-extrabold text-lg text-white">RAB <span class="text-crimson-500">CONSULTANT</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-blue-200/80">
+                        Website Penyedia Jasa Perhitungan Rencana Anggaran Biaya (RAB), Volume Pekerjaan, dan Estimasi Biaya Konstruksi Profesional.
+                    </p>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigasi Sitemap</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-white transition">Home (Beranda)</a></li>
+                        <li><a href="#tentang" class="hover:text-white transition">Tentang Kami</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition">Layanan Jasa & Tarif</a></li>
+                        <li><a href="#portofolio" class="hover:text-white transition">Portofolio Proyek</a></li>
+                        <li><a href="#artikel" class="hover:text-white transition">Informasi & Artikel</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Layanan Spesialis</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#layanan" class="hover:text-white transition">Perhitungan RAB Konstruksi</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition">Perhitungan Volume (BQ)</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition">Analisis Harga Satuan (AHSP)</a></li>
+                        <li><a href="#kalkulator" class="hover:text-white transition">Kalkulator Estimasi Biaya</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Academic / Creator Identity from PDF -->
+                <div class="bg-techblue-900 border border-techblue-800 rounded-2xl p-5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-crimson-400 block mb-2">Identitas Penyusun Proyek</span>
+                    <p class="text-white font-bold text-base">Haikal Saputra</p>
+                    <p class="text-xs font-mono text-blue-200 mt-1">NIM : 2511102443072</p>
+                    <p class="text-xs font-bold text-white mt-0.5">Prodi / Kelas : TEKNIK SIPIL R1</p>
+                    <p class="text-[11px] text-blue-300/70 mt-3 pt-3 border-t border-techblue-800">
+                        Website Jasa Perhitungan RAB & Estimasi Biaya Konstruksi
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-blue-300/70 gap-4">
+                <p>&copy; 2026 RAB Consultant Konstruksi — Haikal Saputra (Teknik Sipil R1). Hak Cipta Dilindungi.</p>
+                <p>Standar Acuan: SNI & Permen PUPR AHSP Konstruksi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING WHATSAPP DIRECT BUTTON ================= -->
+    <a href="https://wa.me/6281255443072?text=Halo%20Admin%20RAB%20Consultant,%20saya%20ingin%20berkonsultasi%20mengenai%20perhitungan%20RAB%20proyek%20konstruksi." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp Direct"
+       class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-crimson-600 hover:bg-crimson-700 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-crimson-900/40 transition-transform hover:scale-105 group border-2 border-white">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="font-bold text-sm hidden sm:inline">Konsultasi WA</span>
+    </a>
+
+    <!-- ================= MODAL: SAMPLE RAB TABLE PREVIEW ================= -->
+    <div id="rab-modal" class="fixed inset-0 z-50 hidden bg-techblue-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-slate-200">
+            <div class="bg-techblue-900 text-white px-6 py-5 flex items-center justify-between border-b-4 border-crimson-600">
+                <div>
+                    <span class="text-xs font-mono text-crimson-400 font-bold" id="modal-rab-code">DOKUMEN SAMPEL RAB</span>
+                    <h3 class="text-lg sm:text-xl font-bold" id="modal-rab-title">Ringkasan Rencana Anggaran Biaya</h3>
+                </div>
+                <button onclick="closeRabModal()" class="p-2 rounded-xl bg-techblue-800 hover:bg-crimson-600 text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4">
+                <p class="text-sm text-slate-600" id="modal-rab-desc"></p>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-techblue-50 text-techblue-900 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="p-3">No</th>
+                                <th class="p-3">Uraian Pekerjaan</th>
+                                <th class="p-3 text-right">Volume</th>
+                                <th class="p-3">Satuan</th>
+                                <th class="p-3 text-right">Harga Satuan (Rp)</th>
+                                <th class="p-3 text-right">Jumlah Harga (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal-rab-tbody" class="divide-y divide-slate-200 font-mono text-xs">
+                            <!-- Filled dynamically by JS -->
+                        </tbody>
+                        <tfoot class="bg-techblue-900 text-white font-bold font-mono">
+                            <tr>
+                                <td colspan="5" class="p-3.5 text-right">TOTAL ESTIMASI BIAYA PROYEK :</td>
+                                <td class="p-3.5 text-right text-crimson-400" id="modal-rab-total">Rp 0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+                <span class="text-xs text-slate-500">*Format output asli diserahkan dalam Microsoft Excel (.xlsx) & PDF</span>
+                <button onclick="closeRabModal(); document.getElementById('pemesanan').scrollIntoView({behavior:'smooth'});" class="px-5 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow">
+                    Pesan RAB Serupa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: ARTICLE READER ================= -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden bg-techblue-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-hidden shadow-2xl flex flex-col border border-slate-200">
+            <div class="bg-techblue-900 text-white px-6 py-5 flex items-center justify-between border-b-4 border-crimson-600">
+                <span class="text-xs font-bold uppercase tracking-wider text-crimson-400" id="article-modal-tag">Edukasi Konstruksi</span>
+                <button onclick="closeArticleModal()" class="p-2 rounded-xl bg-techblue-800 hover:bg-crimson-600 text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+                <h3 class="text-2xl font-extrabold text-techblue-900 leading-snug" id="article-modal-title">Judul Artikel</h3>
+                <div class="text-xs text-slate-500 pb-4 border-b border-slate-200">Ditulis oleh Haikal Saputra — Tim Teknik Sipil RAB Consultant</div>
+                <div id="article-modal-body" class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Helper: Format Rupiah
+        function formatRupiah(angka) {
+            return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+        }
+
+        // ================= KALKULATOR ESTIMASI BIAYA =================
+        let calcState = {
+            typeLabel: 'Bangun Baru Rumah Tinggal',
+            basePrice: 4200000,
+            area: 100,
+            floor: '1 Lantai',
+            floorMult: 1.0,
+            specLabel: 'Menengah (SNI)',
+            specMult: 1.0
+        };
+
+        function updateCalculator() {
+            const unitCost = calcState.basePrice * calcState.floorMult * calcState.specMult;
+            const totalCost = unitCost * calcState.area;
+
+            document.getElementById('calc-total-output').textContent = formatRupiah(totalCost);
+            document.getElementById('calc-unit-output').textContent = formatRupiah(unitCost) + ' / m²';
+            document.getElementById('calc-break-struktur').textContent = formatRupiah(totalCost * 0.38);
+            document.getElementById('calc-break-arsitektur').textContent = formatRupiah(totalCost * 0.47);
+            document.getElementById('calc-break-mep').textContent = formatRupiah(totalCost * 0.15);
+        }
+
+        // Type buttons
+        document.querySelectorAll('.calc-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.calc-type-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-crimson-500', 'bg-crimson-600/20');
+                    b.classList.add('border', 'border-blue-400/30', 'bg-techblue-900/60');
+                });
+                btn.classList.remove('border', 'border-blue-400/30', 'bg-techblue-900/60');
+                btn.classList.add('border-2', 'border-crimson-500', 'bg-crimson-600/20');
+                calcState.basePrice = parseFloat(btn.dataset.base);
+                calcState.typeLabel = btn.querySelector('p').textContent;
+                updateCalculator();
+            });
+        });
+
+        // Area range & input sync
+        const areaRange = document.getElementById('calc-area-range');
+        const areaInput = document.getElementById('calc-area-input');
+        areaRange.addEventListener('input', (e) => {
+            calcState.area = parseInt(e.target.value) || 20;
+            areaInput.value = calcState.area;
+            updateCalculator();
+        });
+        areaInput.addEventListener('input', (e) => {
+            let val = parseInt(e.target.value);
+            if (isNaN(val) || val < 1) val = 1;
+            calcState.area = val;
+            if (val <= 500) areaRange.value = val;
+            updateCalculator();
+        });
+
+        // Floor buttons
+        document.querySelectorAll('.calc-floor-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.calc-floor-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-crimson-500', 'bg-crimson-600/20', 'text-white');
+                    b.classList.add('border', 'border-blue-400/30', 'bg-techblue-900/60', 'text-blue-100');
+                });
+                btn.classList.remove('border', 'border-blue-400/30', 'bg-techblue-900/60', 'text-blue-100');
+                btn.classList.add('border-2', 'border-crimson-500', 'bg-crimson-600/20', 'text-white');
+                calcState.floorMult = parseFloat(btn.dataset.mult);
+                calcState.floor = btn.textContent.trim();
+                updateCalculator();
+            });
+        });
+
+        // Spec buttons
+        document.querySelectorAll('.calc-spec-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.calc-spec-btn').forEach(b => {
+                    b.classList.remove('border-2', 'border-crimson-500', 'bg-crimson-600/20');
+                    b.classList.add('border', 'border-blue-400/30', 'bg-techblue-900/60');
+                });
+                btn.classList.remove('border', 'border-blue-400/30', 'bg-techblue-900/60');
+                btn.classList.add('border-2', 'border-crimson-500', 'bg-crimson-600/20');
+                calcState.specMult = parseFloat(btn.dataset.mult);
+                calcState.specLabel = btn.dataset.spec;
+                updateCalculator();
+            });
+        });
+
+        // Transfer calculator result to order form
+        function applyCalcToOrder() {
+            const totalText = document.getElementById('calc-total-output').textContent;
+            document.getElementById('order-service').value = 'Perhitungan RAB';
+            document.getElementById('order-location').value = `Luas ± ${calcState.area} m² (${calcState.floor})`;
+            document.getElementById('order-notes').value = `Hasil Simulasi Kalkulator:\n- Jenis Pekerjaan: ${calcState.typeLabel}\n- Luas Bangunan: ${calcState.area} m² (${calcState.floor})\n- Spesifikasi: ${calcState.specLabel}\n- Estimasi Awal: ${totalText}\nMohon dibuatkan perhitungan RAB detailnya.`;
+            document.getElementById('pemesanan').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Select Pricing Package -> Order Form
+        function selectPackage(serviceVal, packageNote) {
+            document.getElementById('order-service').value = serviceVal;
+            document.getElementById('order-notes').value = `Saya tertarik memesan: ${packageNote}. Mohon informasi tahapan selanjutnya.`;
+            document.getElementById('pemesanan').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ================= PORTFOLIO FILTER & SAMPLE RAB MODAL =================
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-techblue-900', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+                btn.classList.add('bg-techblue-900', 'text-white');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.portfolio-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        const sampleRabs = [
+            {
+                code: 'RAB-PRJ-01 // RUMAH TINGGAL 2 LANTAI',
+                title: 'Ringkasan RAB Rumah Minimalis 2 Lantai (165 m²)',
+                desc: 'Cuplikan rekapitulasi item pekerjaan struktur, arsitektur, dan MEP sesuai standar AHSP.',
+                total: 'Rp 742.500.000',
+                rows: [
+                    ['I', 'Pekerjaan Persiapan, Bowplank & Galian Pondasi', '1.00', 'ls', '38.500.000', '38.500.000'],
+                    ['II', 'Pekerjaan Pondasi Footplat & Sloof Beton K-250', '24.50', 'm³', '4.350.000', '106.575.000'],
+                    ['III', 'Pekerjaan Kolom, Balok & Plat Lantai 2 Bertulang', '36.20', 'm³', '4.850.000', '175.570.000'],
+                    ['IV', 'Pasangan Dinding Bata Ringan, Plester & Acian', '310.00', 'm²', '285.000', '88.350.000'],
+                    ['V', 'Pekerjaan Rangka Atap Baja Ringan & Genteng Beton', '118.00', 'm²', '415.000', '48.970.000'],
+                    ['VI', 'Penutup Lantai Granit 60x60, Kusen, Plafon & Pengecatan', '1.00', 'ls', '212.035.000', '212.035.000'],
+                    ['VII', 'Instalasi Listrik, Air Bersih, Sanitair & Septic Tank', '1.00', 'ls', '72.500.000', '72.500.000']
+                ]
+            },
+            {
+                code: 'RAB-PRJ-02 // RUKO KOMERSIAL 3 LANTAI',
+                title: 'Ringkasan RAB Pembangunan Ruko 3 Lantai (360 m²)',
+                desc: 'Dokumen Bill of Quantities (BQ) untuk kebutuhan penawaran kontraktor dan pengajuan kredit konstruksi.',
+                total: 'Rp 1.680.000.000',
+                rows: [
+                    ['I', 'Pekerjaan Persiapan & Pemancangan Mini Pile 20x20', '280.00', 'm¹', '420.000', '117.600.000'],
+                    ['II', 'Pekerjaan Struktur Beton Bertulang Utama (K-300)', '132.00', 'm³', '5.150.000', '679.800.000'],
+                    ['III', 'Pekerjaan Dinding Pembatas & Fasad ACP / Kaca Tempered', '540.00', 'm²', '580.000', '313.200.000'],
+                    ['IV', 'Pekerjaan Lantai Homogenous Tile & Tangga Darurat', '360.00', 'm²', '495.000', '178.200.000'],
+                    ['V', 'Pekerjaan Atap Dak Beton & Waterproofing Membrane', '135.00', 'm²', '640.000', '86.400.000'],
+                    ['VI', 'Instalasi MEP 3 Phase, Hydrant Ringan & Plumbing', '1.00', 'ls', '304.800.000', '304.800.000']
+                ]
+            },
+            {
+                code: 'RAB-PRJ-03 // RENOVASI ATAP & FASAD',
+                title: 'Ringkasan RAB Renovasi Atap & Fasad Rumah (95 m²)',
+                desc: 'Rincian biaya pembongkaran atap lama, pemasangan rangka baja ringan baru, plafon, dan peremajaan fasad.',
+                total: 'Rp 185.400.000',
+                rows: [
+                    ['I', 'Pekerjaan Bongkaran Atap Eksisting & Pembersihan Puing', '95.00', 'm²', '145.000', '13.775.000'],
+                    ['II', 'Pekerjaan Ring Balok Pengaku Beton Bertulang', '4.80', 'm³', '4.250.000', '20.400.000'],
+                    ['III', 'Rangka Atap Baja Ringan C75.75 & Atap Spandek Pasir', '112.00', 'm²', '365.000', '40.880.000'],
+                    ['IV', 'Pemasangan Plafon PVC & Rangka Hollow Galvanis', '95.00', 'm²', '245.000', '23.275.000'],
+                    ['V', 'Renovasi Dinding Fasad, Batu Alam & Kanopi Besi', '1.00', 'ls', '58.570.000', '58.570.000'],
+                    ['VI', 'Pengecatan Ulang Interior & Eksterior Weatherproof', '285.00', 'm²', '100.000', '28.500.000']
+                ]
+            },
+            {
+                code: 'RAB-PRJ-04 // INFRASTRUKTUR JALAN & DRAINASE',
+                title: 'Ringkasan RAB Jalan Beton Kawasan & Saluran U-Ditch (250 m¹)',
+                desc: 'Perhitungan volume perkerasan kaku (rigid pavement) K-300 dan pemasangan saluran precast U-Ditch.',
+                total: 'Rp 615.000.000',
+                rows: [
+                    ['I', 'Pekerjaan Pembersihan Lahan, Urugan Sirtu & Pemadatan', '375.00', 'm³', '240.000', '90.000.000'],
+                    ['II', 'Pekerjaan Lantai Kerja Beton B-0 & Plastik Cor', '1250.00', 'm²', '68.000', '85.000.000'],
+                    ['III', 'Perkerasan Jalan Beton Ready Mix K-300 (Tebal 20 cm)', '250.00', 'm³', '1.280.000', '320.000.000'],
+                    ['IV', 'Pemasangan Saluran Precast U-Ditch 40x50 + Cover', '250.00', 'm¹', '480.000', '120.000.000']
+                ]
+            }
+        ];
+
+        function openRabModal(idx) {
+            const data = sampleRabs[idx];
+            document.getElementById('modal-rab-code').textContent = data.code;
+            document.getElementById('modal-rab-title').textContent = data.title;
+            document.getElementById('modal-rab-desc').textContent = data.desc;
+            document.getElementById('modal-rab-total').textContent = data.total;
+
+            const tbody = document.getElementById('modal-rab-tbody');
+            tbody.innerHTML = data.rows.map(r => `
+                <tr class="hover:bg-techblue-50/50">
+                    <td class="p-3 font-bold text-techblue-900">${r[0]}</td>
+                    <td class="p-3 font-sans text-slate-700">${r[1]}</td>
+                    <td class="p-3 text-right">${r[2]}</td>
+                    <td class="p-3">${r[3]}</td>
+                    <td class="p-3 text-right">${r[4]}</td>
+                    <td class="p-3 text-right font-bold text-techblue-900">${r[5]}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('rab-modal').classList.remove('hidden');
+        }
+
+        function closeRabModal() {
+            document.getElementById('rab-modal').classList.add('hidden');
+        }
+
+        // ================= ARTICLES MODAL =================
+        const articlesData = [
+            {
+                tag: 'Panduan Dasar RAB',
+                title: 'Cara Membaca & Menyusun RAB Bangunan yang Akurat',
+                body: `
+                    <p><strong>Rencana Anggaran Biaya (RAB)</strong> adalah perkiraan perhitungan banyaknya biaya yang diperlukan untuk bahan, alat, dan upah tenaga kerja dalam menyelesaikan suatu proyek konstruksi.</p>
+                    <h4 class="font-bold text-techblue-900 text-lg">1. Urutan Sistematis Divisi Pekerjaan</h4>
+                    <p>Susun pekerjaan secara berurutan dari bawah ke atas sesuai tahapan pelaksanaan di lapangan: Pekerjaan Persiapan, Pekerjaan Tanah & Pondasi, Struktur Beton, Pasangan Dinding, Atap, Plafon, Lantai, Pintu/Jendela, Pengecatan, hingga Mekanikal Elektrikal Plumbing (MEP).</p>
+                    <h4 class="font-bold text-techblue-900 text-lg">2. Rumus Dasar RAB</h4>
+                    <p class="p-3.5 bg-techblue-50 border border-techblue-200 rounded-xl font-mono text-sm text-techblue-900 font-bold">Jumlah Harga = Volume Pekerjaan × Harga Satuan Pekerjaan</p>
+                    <p>Pastikan satuan volume (m¹, m², m³, kg, atau titik) selaras dengan satuan pada Analisis Harga Satuan Pekerjaan (AHSP).</p>
+                `
+            },
+            {
+                tag: 'Standar Teknik Sipil',
+                title: 'Pentingnya Analisis Harga Satuan Pekerjaan (AHSP) dalam Konstruksi',
+                body: `
+                    <p>Dalam dunia Teknik Sipil, menentukan harga borongan tidak boleh sekadar menebak. <strong>AHSP</strong> menguraikan kebutuhan koefisien bahan, upah pekerja, dan peralatan untuk menghasilkan 1 satuan volume pekerjaan.</p>
+                    <h4 class="font-bold text-techblue-900 text-lg">Contoh Analisis 1 m³ Beton Mutu K-225</h4>
+                    <p>Berdasarkan standar SNI, untuk membuat 1 m³ beton mutu K-225 diperlukan sekitar 371 kg Semen PC, 698 kg Pasir Beton, 1.047 kg Kerikil/Split, serta koefisien upah Pekerja, Tukang Batu, Kepala Tukang, dan Mandor.</p>
+                    <p>Dengan metode ini, perubahan harga material di daerah tertentu dapat langsung memperbarui total RAB secara otomatis dan objektif.</p>
+                `
+            },
+            {
+                tag: 'Manajemen Biaya Proyek',
+                title: '5 Tips Menghitung Volume & Material agar Proyek Tidak Over-Budget',
+                body: `
+                    <p>Pembengkakan biaya (<em>cost overrun</em>) umumnya berawal dari kesalahan perhitungan volume pada gambar kerja (<em>Detailed Engineering Design</em>). Berikut 5 langkah pencegahannya:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Periksa Skala & Dimensi As Gambar:</strong> Pastikan ukuran panjang as ke as pada denah cocok dengan gambar potongan dan detail.</li>
+                        <li><strong>Hitung Faktor Susut & Waste Material:</strong> Berikan toleransi pemotongan untuk keramik, besi beton, dan baja ringan (sekitar 3%–5%).</li>
+                        <li><strong>Pisahkan Pekerjaan Bongkaran:</strong> Pada proyek renovasi, volume bongkaran dan pembuangan puing wajib dihitung tersendiri.</li>
+                        <li><strong>Gunakan Back-up Sheet Terstruktur:</strong> Dokumentasikan rumus panjang × lebar × tinggi setiap ruangan agar mudah diaudit.</li>
+                        <li><strong>Konsultasikan dengan Ahli Teknik Sipil:</strong> Verifikasi gambar struktur agar dimensi besi dan beton aman namun tetap efisien.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        function openArticleModal(idx) {
+            const art = articlesData[idx];
+            document.getElementById('article-modal-tag').textContent = art.tag;
+            document.getElementById('article-modal-title').textContent = art.title;
+            document.getElementById('article-modal-body').innerHTML = art.body;
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        // ================= FILE UPLOAD & ORDER FORM SUBMISSION =================
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('order-file');
+        const filePreview = document.getElementById('file-preview');
+        const fileNameDisplay = document.getElementById('file-name-display');
+        let uploadedFileName = 'Belum ada file dilampirkan';
+
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('border-crimson-600', 'bg-crimson-50/30');
+        });
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('border-crimson-600', 'bg-crimson-50/30');
+        });
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('border-crimson-600', 'bg-crimson-50/30');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) handleFileSelect(e.target.files[0]);
+        });
+
+        function handleFileSelect(file) {
+            const sizeKB = (file.size / 1024).toFixed(1);
+            uploadedFileName = `${file.name} (${sizeKB} KB)`;
+            fileNameDisplay.textContent = uploadedFileName;
+            filePreview.classList.remove('hidden');
+        }
+
+        // Order Form Submit
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('order-name').value;
+            const category = document.getElementById('order-category').value;
+            const service = document.getElementById('order-service').value;
+            const location = document.getElementById('order-location').value;
+            const notes = document.getElementById('order-notes').value || '-';
+            const orderCode = 'RAB-' + new Date().getFullYear() + '-' + Math.floor(100 + Math.random() * 900);
+
+            document.getElementById('confirm-summary-text').innerHTML = `
+                Terima kasih <strong>${name}</strong> (${category}). Permintaan layanan <strong>${service}</strong> untuk proyek di <strong>${location}</strong> telah tercatat dengan kode referensi <strong class="font-mono bg-crimson-100 text-crimson-700 px-2 py-0.5 rounded">${orderCode}</strong>.
+            `;
+
+            const waMessage = encodeURIComponent(
+                `Halo Admin RAB Consultant,\nSaya ingin memesan layanan konsultasi konstruksi:\n\n` +
+                `• Kode Booking: ${orderCode}\n` +
+                `• Nama: ${name}\n` +
+                `• Kategori: ${category}\n` +
+                `• Layanan: ${service}\n` +
+                `• Lokasi & Luas: ${location}\n` +
+                `• Dokumen Terlampir: ${uploadedFileName}\n` +
+                `• Catatan: ${notes}`
+            );
+
+            document.getElementById('confirm-wa-btn').onclick = () => {
+                window.open(`https://wa.me/6281255443072?text=${waMessage}`, '_blank');
+            };
+
+            document.getElementById('order-confirmation').classList.remove('hidden');
+            document.getElementById('order-confirmation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        function resetOrderForm() {
+            document.getElementById('order-form').reset();
+            filePreview.classList.add('hidden');
+            uploadedFileName = 'Belum ada file dilampirkan';
+            document.getElementById('order-confirmation').classList.add('hidden');
+        }
+
+        function sendDirectWhatsApp() {
+            const name = document.getElementById('order-name').value || 'Calon Klien';
+            const service = document.getElementById('order-service').value;
+            const msg = encodeURIComponent(`Halo Admin RAB Consultant, saya ${name} ingin berkonsultasi mengenai layanan ${service}.`);
+            window.open(`https://wa.me/6281255443072?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
